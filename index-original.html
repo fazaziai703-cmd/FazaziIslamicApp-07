@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق الفزازي الإسلامي - Fazazi Islamic App</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="تطبيق الفزازي الإسلامي - أذكار، أوقات الصلاة، القرآن الكريم">
+  <meta name="theme-color" content="#4caf50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="الأذكار">
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p>جاري تحميل الأذكار...</p>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="container" id="app-container" style="display: none;">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>تطبيق الفزازي الإسلامي</h1>
+      <div class="header-controls">
+        <button class="icon-btn" id="settings-btn" title="الإعدادات">
+          <i class="fas fa-cog"></i>
+        </button>
+        <button class="icon-btn" id="install-btn" title="تثبيت التطبيق" style="display: none;">
+          <i class="fas fa-download"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-navigation">
+      <button class="tab-btn active" data-category="azkar">الأذكار</button>
+      <button class="tab-btn" data-category="prayer-times">أوقات الصلاة</button>
+      <button class="tab-btn" data-category="quran">القرآن</button>
+      <button class="tab-btn" data-category="contact">تواصل معنا</button>
+    </nav>
+
+    <!-- Sub Navigation for Azkar -->
+    <nav class="sub-tab-navigation" id="azkar-sub-tabs">
+      <button class="sub-tab-btn active" data-subcategory="morning">أذكار الصباح</button>
+      <button class="sub-tab-btn" data-subcategory="evening">أذكار المساء</button>
+      <button class="sub-tab-btn" data-subcategory="sleep">أذكار النوم</button>
+      <button class="sub-tab-btn" data-subcategory="custom">أذكار مخصصة</button>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">0 / 0</div>
+    </div>
+
+    <!-- Azkar Display Area -->
+    <main class="azkar-main" id="azkar-content">
+      <div class="azkar-container">
+        <button class="focus-button" id="focus-btn" title="وضع التركيز">
+          <i class="fas fa-eye"></i>
+        </button>
+        <button class="info-button" id="info-btn" title="معلومات الذكر">
+          <i class="fas fa-info"></i>
+        </button>
+        <div class="azkar" id="azkar-text">مرحباً بك في تطبيق الفزازي الإسلامي</div>
+      </div>
+
+      <!-- Counter Display -->
+      <div class="count" id="count-display">العدد: 0</div>
+
+      <!-- Counter Button -->
+      <button class="counter-btn" id="counter-btn">
+        <i class="fas fa-hand-pointer"></i>
+        اضغط للعد
+      </button>
+
+      <!-- Control Buttons -->
+      <div class="control-buttons">
+        <button class="button" id="prev-      <div class="tab-navigation">
+        <button class="tab-btn active" data-category="azkar">
+          <i class="fas fa-pray"></i>
+          الأذكار
+        </button>
+        <button class="tab-btn" data-category="prayer-times">
+          <i class="fas fa-clock"></i>
+          أوقات الصلاة
+        </button>
+        <button class="tab-btn" data-category="quran">
+          <i class="fas fa-book-open"></i>
+          القرآن
+        </button>
+        <button class="tab-btn" data-category="asma-allah">
+          <i class="fas fa-star-and-crescent"></i>
+          أسماء الله الحسنى
+        </button>
+        <button class="tab-btn" data-category="contact">
+          <i class="fas fa-envelope"></i>
+          تواصل معنا
+        </button>
+      </div>main>
+
+    <!-- Prayer Times Section -->
+    <section class="prayer-times-section" id="prayer-times-content" style="display: none;">
+      <div class="location-section">
+        <h3><i class="fas fa-map-marker-alt"></i> الموقع</h3>
+        <div class="location-controls">
+          <button class="button" id="auto-location-btn">
+            <i class="fas fa-crosshairs"></i>
+            تحديد الموقع تلقائياً
+          </button>
+          <div class="manual-location">
+            <input type="text" id="city-input" placeholder="اكتب اسم المدينة">
+            <button class="button" id="search-city-btn">
+              <i class="fas fa-search"></i>
+              بحث
+            </button>
+          </div>
+        </div>
+        <div id="map-container" class="map-container"></div>
+        <div class="current-location" id="current-location">
+          <i class="fas fa-map-pin"></i>
+          <span id="location-name">لم يتم تحديد الموقع</span>
+        </div>
+      </div>
+
+      <div class="calculation-method">
+        <h3><i class="fas fa-calculator"></i> طريقة الحساب</h3>
+        <select id="calculation-method-select">
+          <option value="MWL">الرابطة الإسلامية العالمية (افتراضي)</option>
+          <option value="ISNA">الجمعية الإسلامية لأمريكا الشمالية</option>
+          <option value="UMM_AL_QURA">جامعة أم القرى - مكة</option>
+          <option value="EGYPTIAN">الهيئة المصرية العامة للمساحة</option>
+        </select>
+      </div>
+
+      <div class="prayer-times-display" id="prayer-times-display">
+        <div class="prayer-time-card">
+          <div class="prayer-name">الفجر</div>
+          <div class="prayer-time" id="fajr-time">--:--</div>
+        </div>
+        <div class="prayer-time-card">
+          <div class="prayer-name">الشروق</div>
+          <div class="prayer-time" id="sunrise-time">--:--</div>
+        </div>
+        <div class="prayer-time-card">
+          <div class="prayer-name">الظهر</div>
+          <div class="prayer-time" id="dhuhr-time">--:--</div>
+        </div>
+        <div class="prayer-time-card">
+          <div class="prayer-name">العصر</div>
+          <div class="prayer-time" id="asr-time">--:--</div>
+        </div>
+        <div class="prayer-time-card">
+          <div class="prayer-name">المغرب</div>
+          <div class="prayer-time" id="maghrib-time">--:--</div>
+        </div>
+        <div class="prayer-time-card">
+          <div class="prayer-name">العشاء</div>
+          <div class="prayer-time" id="isha-time">--:--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quran Section -->
+    <section class="quran-section" id="quran-content" style="display: none;">
+      <div class="reciter-selection">
+        <h3><i class="fas fa-microphone"></i> اختيار القارئ</h3>
+        <select id="reciter-select">
+          <option value="abdul_basit">عبد الباسط عبد الصمد</option>
+          <option value="mishary">مشاري راشد العفاسي</option>
+          <option value="sudais">عبد الرحمن السديس</option>
+          <option value="maher">ماهر المعيقلي</option>
+          <option value="minshawi">محمد صديق المنشاوي</option>
+          <option value="husary">محمود خليل الحصري</option>
+        </select>
+      </div>
+
+      <div class="surah-selection">
+        <h3><i class="fas fa-book-open"></i> اختيار السورة</h3>
+        <select id="surah-select">
+          <option value="1">الفاتحة</option>
+          <option value="2">البقرة</option>
+          <option value="3">آل عمران</option>
+          <option value="4">النساء</option>
+          <option value="5">المائدة</option>
+          <!-- More surahs will be added dynamically -->
+        </select>
+      </div>
+
+      <div class="playback-options">
+        <h3><i class="fas fa-play-circle"></i> خيارات التشغيل</h3>
+        <div class="playback-controls">
+          <label>
+            <input type="radio" name="playback-mode" value="single" checked>
+            سورة واحدة فقط
+          </label>
+          <label>
+            <input type="radio" name="playback-mode" value="continuous">
+            استماع متواصل
+          </label>
+        </div>
+        <div class="mushaf-option">
+          <label>
+            <input type="checkbox" id="show-mushaf">
+            عرض صفحة المصحف مع التلاوة
+          </label>
+        </div>
+      </div>
+
+      <div class="audio-player" id="audio-player">
+        <audio controls id="quran-audio">
+          <source src="" type="audio/mpeg">
+          متصفحك لا يدعم تشغيل الصوت
+        </audio>
+        <div class="player-info">
+          <div id="current-surah">لم يتم اختيار سورة</div>
+          <div id="current-reciter">لم يتم اختيار قارئ</div>
+        </div>
+      </div>
+
+      <div class="mushaf-display" id="mushaf-display" style="display: none;">
+        <div class="mushaf-page">
+          <img id="mushaf-page-img" src="" alt="صفحة المصحف">
+          <div class="verse-highlights" id="verse-highlights"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact-content" style="display: none;">
+      <div class="contact-header">
+        <h2><i class="fas fa-envelope"></i> تواصل معنا</h2>
+        <p>نحن سعداء لتواصلكم معنا</p>
+      </div>
+
+      <div class="developer-info">
+        <div class="developer-card">
+          <div class="developer-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h3>تم التصميم بواسطة</h3>
+          <h4>المهندس/ صلاح الدين الفزازي</h4>
+          
+          <div class="contact-methods">
+            <a href="https://wa.me/97471851027" class="contact-link whatsapp" target="_blank">
+              <i class="fab fa-whatsapp"></i>
+              <span>واتساب: 0097471851027</span>
+            </a>
+            
+            <a href="mailto:salaheldin.abdelrahman703@gmail.com" class="contact-link email">
+              <i class="fas fa-envelope"></i>
+              <span>salaheldin.abdelrahman703@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="app-info-card">
+          <h3><i class="fas fa-info-circle"></i> معلومات التطبيق</h3>
+          <div class="app-details">
+            <p><strong>اسم التطبيق:</strong> تطبيق الفزازي الإسلامي</p>
+            <p><strong>الإصدار:</strong> 2.0</p>
+            <p><strong>تاريخ التطوير:</strong> 2025</p>
+            <p><strong>النوع:</strong> تطبيق ويب تقدمي (PWA)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Azkar Section -->
+    <section class="custom-azkar-section" id="custom-azkar-section" style="display: none;">
+      <div class="custom-azkar-area">
+        <h3>إضافة ذكر مخصص</h3>
+        <div class="input-group">
+          <input type="text" id="custom-azkar-text" placeholder="نص الذكر">
+          <input type="number" id="custom-azkar-count" placeholder="العدد" min="1" value="1">
+        </div>
+        <div class="button-group">
+          <button class="button" id="add-custom-azkar">إضافة</button>
+          <button class="button" id="clear-custom-azkar">مسح الكل</button>
+        </div>
+        <ul class="custom-azkar-list" id="custom-azkar-list"></ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>تطبيق الفزازي الإسلامي</p>
+      <p>نسأل الله أن ينفع بهذا العمل</p>
+      <div class="app-info">
+        <span id="app-version">الإصدار 2.0</span>
+        <span class="separator">|</span>
+        <span id="connection-status">متصل</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-content">
+      <h3>
+        الإعدادات
+        <button class="close-btn" id="close-settings">
+          <i class="fas fa-times"></i>
+        </button>
+      </h3>
+      <div class="settings-section">
+        <h4>المظهر</h4>
+        <label>
+          الوضع:
+          <select id="theme-mode">
+            <option value="light">فاتح</option>
+            <option value="dark">داكن</option>
+          </select>
+        </label>
+        <label>
+          اللون:
+          <select id="theme-color">
+            <option value="royal-blue">أزرق ملكي (افتراضي)</option>
+            <option value="green">أخضر</option>
+            <option value="blue">أزرق</option>
+            <option value="brown">بني</option>
+          </select>
+        </label>
+        <label>
+          الخط:
+          <select id="font-family">
+            <option value="Amiri">عميري</option>
+            <option value="Noto Naskh Arabic">نوتو نسخ عربي</option>
+            <option value="Lateef">لطيف</option>
+            <option value="Scheherazade New">شهرزاد الجديد</option>
+          </select>
+        </label>
+        <label>
+          حجم الخط:
+          <input type="range" id="font-size" min="0.8" max="2" step="0.1" value="1.1">
+          <span id="font-size-value">1.1</span>
+        </label>
+      </div>
+      <div class="settings-section">
+        <h4>الصوت</h4>
+        <label>
+          <input type="checkbox" id="sound-enabled">
+          تفعيل الأصوات
+        </label>
+        <label>
+          مستوى الصوت:
+          <input type="range" id="volume-level" min="0" max="1" step="0.1" value="0.5">
+          <span id="volume-value">50%</span>
+        </label>
+      </div>
+      <div class="settings-section">
+        <h4>البيانات</h4>
+        <button class="button" id="export-data">تصدير البيانات</button>
+        <button class="button" id="import-data">استيراد البيانات</button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal-content">
+      <h3>
+        مشاركة الذكر
+        <button class="close-btn" id="close-share">
+          <i class="fas fa-times"></i>
+        </button>
+      </h3>
+      <p id="share-text"></p>
+      <textarea id="share-textarea" readonly></textarea>
+      <div class="button-group">
+        <button class="button" id="copy-share">نسخ النص</button>
+        <button class="button" id="whatsapp-share">مشاركة واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal" style="display: none;">
+    <div class="modal-content">
+      <h3>
+        الإعدادات
+        <button class="close-btn" id="close-settings">
+          <i class="fas fa-times"></i>
+        </button>
+      </h3>
+      <div class="settings-sections">
+        <div class="settings-section">
+          <h4>المظهر</h4>
+          <label>
+            الوضع:
+            <select id="theme-mode">
+              <option value="light">فاتح</option>
+              <option value="dark">داكن</option>
+            </select>
+          </label>
+          <label>
+            اللون:
+            <select id="theme-color">
+              <option value="royal-blue">أزرق ملكي</option>
+              <option value="green">أخضر</option>
+              <option value="blue">أزرق</option>
+              <option value="brown">بني</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-section">
+          <h4>الخط</h4>
+          <label>
+            نوع الخط:
+            <select id="font-family">
+              <option value="Amiri">أميري</option>
+              <option value="Noto Naskh Arabic">نوتو نسخ عربي</option>
+              <option value="Lateef">لطيف</option>
+              <option value="Scheherazade New">شهرزاد الجديد</option>
+            </select>
+          </label>
+          <label>
+            حجم الخط:
+            <input type="range" id="font-size" min="0.8" max="2" step="0.1" value="1.1">
+            <span id="font-size-value">1.1</span>
+          </label>
+        </div>
+        <div class="settings-section">
+          <h4>الصوت</h4>
+          <label>
+            <input type="checkbox" id="sound-enabled">
+            تفعيل الأصوات
+          </label>
+          <label>
+            مستوى الصوت:
+            <input type="range" id="volume-level" min="0" max="1" step="0.1" value="0.5">
+            <span id="volume-value">50%</span>
+          </label>
+        </div>
+        <div class="settings-section">
+          <h4>البيانات</h4>
+          <button class="button" id="export-data">تصدير البيانات</button>
+          <button class="button" id="import-data">استيراد البيانات</button>
+          <input type="file" id="import-file" accept=".json" style="display: none;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-overlay" id="info-modal" style="display: none;">
+    <div class="modal-content">
+      <h3>
+        معلومات الذكر
+        <button class="close-btn" id="close-info">
+          <i class="fas fa-times"></i>
+        </button>
+      </h3>
+      <div id="info-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/prayer-times.js"></script>
+  <script src="js/map-handler.js"></script>
+  <script src="js/quran-player.js"></script>
+  <script src="js/app-updated.js"></script>
+</body>
+</html>
+
